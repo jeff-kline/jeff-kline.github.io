@@ -1,61 +1,219 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finding six signs in a Hadamard matrix</title><style>*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:clamp(18px,4vw,52px);font:17px/1.5 system-ui,sans-serif;color:#183d37;background:#fff}h1{font:600 clamp(28px,4vw,45px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0 0 14px}p{margin:.45em 0}main{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:clamp(10px,2vw,32px);margin:28px 0}section{min-width:0}h2{font-size:19px}svg{max-width:100%;height:auto;display:block}section p,footer{color:#465e57}button{color:#164c44;background:#f0f7f4;border:1px solid #98b7ad;border-radius:6px;padding:10px 14px;font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #936322}button:first-child{background:#175d52;color:white}nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 8px}footer{margin-top:24px;font-size:15px}@media(max-width:650px){main{grid-template-columns:1fr 1fr}section:nth-child(2){grid-column:1/-1;grid-row:2}section svg{max-height:280px}}@media(prefers-color-scheme:dark){body{color-scheme:light}}</style></head><body><h1>Finding six signs in a Hadamard matrix</h1><p id="explain">Keep rows 2, 5, 7 and columns 2, 5, 7. Read their intersections in order.</p><main><section><h2>Requested pattern</h2><div id="goal"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 167 165" width="167" height="165"><title>Requested sign pattern. Dots allow either sign.</title><text x="51.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">a</text><text x="14" y="54.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">A</text><text x="94.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">b</text><text x="14" y="97.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">B</text><text x="137.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">c</text><text x="14" y="140.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">C</text><rect x="31" y="29" width="41" height="41" rx="3" fill="#a5ded1"/><text x="51.5" y="57.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">−</text><rect x="74" y="29" width="41" height="41" rx="3" fill="#e2eee9"/><text x="94.5" y="57.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="400" fill="#435450">·</text><rect x="117" y="29" width="41" height="41" rx="3" fill="#a5ded1"/><text x="137.5" y="57.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">+</text><rect x="31" y="72" width="41" height="41" rx="3" fill="#a5ded1"/><text x="51.5" y="100.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">+</text><rect x="74" y="72" width="41" height="41" rx="3" fill="#a5ded1"/><text x="94.5" y="100.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">−</text><rect x="117" y="72" width="41" height="41" rx="3" fill="#e2eee9"/><text x="137.5" y="100.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="400" fill="#435450">·</text><rect x="31" y="115" width="41" height="41" rx="3" fill="#e2eee9"/><text x="51.5" y="143.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="400" fill="#435450">·</text><rect x="74" y="115" width="41" height="41" rx="3" fill="#a5ded1"/><text x="94.5" y="143.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">−</text><rect x="117" y="115" width="41" height="41" rx="3" fill="#a5ded1"/><text x="137.5" y="143.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">+</text></svg></div><p>Dots allow either sign.</p></section><section><h2>Full Hadamard matrix</h2><div id="host"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 273 268" width="273" height="268"><title>Full order-eight Sylvester matrix. Selected coordinates are shaded.</title><text x="47.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#637474">1</text><text x="14" y="47.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#637474">1</text><text x="76.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">2</text><text x="14" y="76.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">2</text><text x="105.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#637474">3</text><text x="14" y="105.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#637474">3</text><text x="134.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#637474">4</text><text x="14" y="134.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#637474">4</text><text x="163.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">5</text><text x="14" y="163.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">5</text><text x="192.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#637474">6</text><text x="14" y="192.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#637474">6</text><text x="221.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">7</text><text x="14" y="221.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">7</text><text x="250.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#637474">8</text><text x="14" y="250.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#637474">8</text><rect x="34" y="29" width="27" height="27" rx="3" fill="#fafbfa"/><text x="47.5" y="48.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="63" y="29" width="27" height="27" rx="3" fill="#eef4f1"/><text x="76.5" y="48.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="92" y="29" width="27" height="27" rx="3" fill="#fafbfa"/><text x="105.5" y="48.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="121" y="29" width="27" height="27" rx="3" fill="#fafbfa"/><text x="134.5" y="48.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="150" y="29" width="27" height="27" rx="3" fill="#eef4f1"/><text x="163.5" y="48.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="179" y="29" width="27" height="27" rx="3" fill="#fafbfa"/><text x="192.5" y="48.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="208" y="29" width="27" height="27" rx="3" fill="#eef4f1"/><text x="221.5" y="48.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="237" y="29" width="27" height="27" rx="3" fill="#fafbfa"/><text x="250.5" y="48.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="34" y="58" width="27" height="27" rx="3" fill="#eef4f1"/><text x="47.5" y="77.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="63" y="58" width="27" height="27" rx="3" fill="#a5ded1"/><text x="76.5" y="77.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#103f3c">−</text><rect x="92" y="58" width="27" height="27" rx="3" fill="#eef4f1"/><text x="105.5" y="77.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="121" y="58" width="27" height="27" rx="3" fill="#eef4f1"/><text x="134.5" y="77.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="150" y="58" width="27" height="27" rx="3" fill="#e2eee9"/><text x="163.5" y="77.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="179" y="58" width="27" height="27" rx="3" fill="#eef4f1"/><text x="192.5" y="77.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="208" y="58" width="27" height="27" rx="3" fill="#a5ded1"/><text x="221.5" y="77.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#103f3c">+</text><rect x="237" y="58" width="27" height="27" rx="3" fill="#eef4f1"/><text x="250.5" y="77.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="34" y="87" width="27" height="27" rx="3" fill="#fafbfa"/><text x="47.5" y="106.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="63" y="87" width="27" height="27" rx="3" fill="#eef4f1"/><text x="76.5" y="106.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="92" y="87" width="27" height="27" rx="3" fill="#fafbfa"/><text x="105.5" y="106.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="121" y="87" width="27" height="27" rx="3" fill="#fafbfa"/><text x="134.5" y="106.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="150" y="87" width="27" height="27" rx="3" fill="#eef4f1"/><text x="163.5" y="106.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="179" y="87" width="27" height="27" rx="3" fill="#fafbfa"/><text x="192.5" y="106.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="208" y="87" width="27" height="27" rx="3" fill="#eef4f1"/><text x="221.5" y="106.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="237" y="87" width="27" height="27" rx="3" fill="#fafbfa"/><text x="250.5" y="106.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="34" y="116" width="27" height="27" rx="3" fill="#fafbfa"/><text x="47.5" y="135.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="63" y="116" width="27" height="27" rx="3" fill="#eef4f1"/><text x="76.5" y="135.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="92" y="116" width="27" height="27" rx="3" fill="#fafbfa"/><text x="105.5" y="135.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="121" y="116" width="27" height="27" rx="3" fill="#fafbfa"/><text x="134.5" y="135.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="150" y="116" width="27" height="27" rx="3" fill="#eef4f1"/><text x="163.5" y="135.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="179" y="116" width="27" height="27" rx="3" fill="#fafbfa"/><text x="192.5" y="135.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="208" y="116" width="27" height="27" rx="3" fill="#eef4f1"/><text x="221.5" y="135.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="237" y="116" width="27" height="27" rx="3" fill="#fafbfa"/><text x="250.5" y="135.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="34" y="145" width="27" height="27" rx="3" fill="#eef4f1"/><text x="47.5" y="164.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="63" y="145" width="27" height="27" rx="3" fill="#a5ded1"/><text x="76.5" y="164.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#103f3c">+</text><rect x="92" y="145" width="27" height="27" rx="3" fill="#eef4f1"/><text x="105.5" y="164.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="121" y="145" width="27" height="27" rx="3" fill="#eef4f1"/><text x="134.5" y="164.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="150" y="145" width="27" height="27" rx="3" fill="#a5ded1"/><text x="163.5" y="164.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#103f3c">−</text><rect x="179" y="145" width="27" height="27" rx="3" fill="#eef4f1"/><text x="192.5" y="164.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="208" y="145" width="27" height="27" rx="3" fill="#e2eee9"/><text x="221.5" y="164.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="237" y="145" width="27" height="27" rx="3" fill="#eef4f1"/><text x="250.5" y="164.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="34" y="174" width="27" height="27" rx="3" fill="#fafbfa"/><text x="47.5" y="193.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="63" y="174" width="27" height="27" rx="3" fill="#eef4f1"/><text x="76.5" y="193.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="92" y="174" width="27" height="27" rx="3" fill="#fafbfa"/><text x="105.5" y="193.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="121" y="174" width="27" height="27" rx="3" fill="#fafbfa"/><text x="134.5" y="193.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="150" y="174" width="27" height="27" rx="3" fill="#eef4f1"/><text x="163.5" y="193.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="179" y="174" width="27" height="27" rx="3" fill="#fafbfa"/><text x="192.5" y="193.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="208" y="174" width="27" height="27" rx="3" fill="#eef4f1"/><text x="221.5" y="193.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="237" y="174" width="27" height="27" rx="3" fill="#fafbfa"/><text x="250.5" y="193.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="34" y="203" width="27" height="27" rx="3" fill="#eef4f1"/><text x="47.5" y="222.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="63" y="203" width="27" height="27" rx="3" fill="#e2eee9"/><text x="76.5" y="222.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="92" y="203" width="27" height="27" rx="3" fill="#eef4f1"/><text x="105.5" y="222.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="121" y="203" width="27" height="27" rx="3" fill="#eef4f1"/><text x="134.5" y="222.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="150" y="203" width="27" height="27" rx="3" fill="#a5ded1"/><text x="163.5" y="222.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#103f3c">−</text><rect x="179" y="203" width="27" height="27" rx="3" fill="#eef4f1"/><text x="192.5" y="222.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="208" y="203" width="27" height="27" rx="3" fill="#a5ded1"/><text x="221.5" y="222.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#103f3c">+</text><rect x="237" y="203" width="27" height="27" rx="3" fill="#eef4f1"/><text x="250.5" y="222.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="34" y="232" width="27" height="27" rx="3" fill="#fafbfa"/><text x="47.5" y="251.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="63" y="232" width="27" height="27" rx="3" fill="#eef4f1"/><text x="76.5" y="251.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="92" y="232" width="27" height="27" rx="3" fill="#fafbfa"/><text x="105.5" y="251.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="121" y="232" width="27" height="27" rx="3" fill="#fafbfa"/><text x="134.5" y="251.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="150" y="232" width="27" height="27" rx="3" fill="#eef4f1"/><text x="163.5" y="251.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text><rect x="179" y="232" width="27" height="27" rx="3" fill="#fafbfa"/><text x="192.5" y="251.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="208" y="232" width="27" height="27" rx="3" fill="#eef4f1"/><text x="221.5" y="251.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">+</text><rect x="237" y="232" width="27" height="27" rx="3" fill="#fafbfa"/><text x="250.5" y="251.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#435450">−</text></svg></div><p>Tinted axes mark the rows and columns to keep.</p></section><section><h2>Extracted matrix</h2><div id="result"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 167 165" width="167" height="165"><title>Extracted matrix. Six required signs match.</title><text x="51.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">2</text><text x="14" y="54.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">2</text><text x="94.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">5</text><text x="14" y="97.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">5</text><text x="137.5" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">7</text><text x="14" y="140.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#175d5b">7</text><rect x="31" y="29" width="41" height="41" rx="3" fill="#a5ded1"/><text x="51.5" y="57.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">−</text><rect x="74" y="29" width="41" height="41" rx="3" fill="#e2eee9"/><text x="94.5" y="57.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="400" fill="#435450">+</text><rect x="117" y="29" width="41" height="41" rx="3" fill="#a5ded1"/><text x="137.5" y="57.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">+</text><rect x="31" y="72" width="41" height="41" rx="3" fill="#a5ded1"/><text x="51.5" y="100.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">+</text><rect x="74" y="72" width="41" height="41" rx="3" fill="#a5ded1"/><text x="94.5" y="100.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">−</text><rect x="117" y="72" width="41" height="41" rx="3" fill="#e2eee9"/><text x="137.5" y="100.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="400" fill="#435450">−</text><rect x="31" y="115" width="41" height="41" rx="3" fill="#e2eee9"/><text x="51.5" y="143.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="400" fill="#435450">+</text><rect x="74" y="115" width="41" height="41" rx="3" fill="#a5ded1"/><text x="94.5" y="143.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">−</text><rect x="117" y="115" width="41" height="41" rx="3" fill="#a5ded1"/><text x="137.5" y="143.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#103f3c">+</text></svg></div><p>Green cells match all six required signs.</p></section></main><nav aria-label="Inspect the embedding"><button id="trace">Trace the next required sign</button><button id="all">Show all six</button><button id="other">Find another match</button></nav><p id="readout" aria-live="polite">All six required signs agree. The three free cells take the values supplied by the host.</p><footer>The demo cycles through the 31 matches that keep both rows and columns in their original order. Allowing each group to be reordered, as in the theorem, gives 1,680 embeddings. The indices start at 1. Each sign is copied directly from the host. This small example illustrates an embedding below the general sufficient bound.</footer><script>function matrices() {
-  const wanted = [[-1,0,1],[1,-1,0],[0,-1,1]];
-  const host = Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>{
-    let v=r&c, sign=1;
-    while(v) {v&=v-1;sign=-sign;}
-    return sign;
-  }));
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finding sign patterns in a Hadamard matrix</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: light; --ink: #25392f; --muted: #515e55; --rule: #c7c9bb; --accent: #205e50 }
+  body { margin: 0; background: #f7f4ec; color: var(--ink); font: 1rem/1.5 system-ui,sans-serif }
+  .page { max-width: 78rem; margin: auto; padding: clamp(1rem,3vw,2.5rem) }
+  header { border-top: 3px solid var(--ink); padding: 1rem 0; border-bottom: 1px solid var(--rule) }
+  h1 { margin: 0; font: 500 clamp(1.85rem,3.4vw,2.8rem)/1.15 Georgia,serif; letter-spacing: -.03em }
+  h2 { margin: 0 0 .65rem; font-size: clamp(1rem,1.6vw,1.25rem); line-height: 1.3 }
+  p { margin: .45rem 0 0 }
+  main { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(1.25rem,4vw,4rem); align-items: start; padding: 1.4rem 0 }
+  .mat { background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: clamp(3px,.65vw,10px) }
+  .mat svg { display: block; width: 100%; height: auto }
+  .compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.6rem,1.6vw,1.5rem) }
+  .caption, footer { color: var(--muted) }
+  .controls { border-top: 1px solid var(--rule); margin-top: 1.4rem; padding-top: 1rem }
+  .buttons { display: flex; gap: .5rem; flex-wrap: wrap; margin: .7rem 0 }
+  button { min-height: 44px; padding: .55rem .85rem; background: transparent; color: var(--accent); font: 600 .95rem/1.25 system-ui,sans-serif; border: 1px solid #86998b; border-radius: 3px; cursor: pointer }
+  button:first-child { background: var(--accent); border-color: var(--accent); color: white }
+  button:hover { box-shadow: inset 0 0 0 2px currentColor }
+  button:focus-visible, a:focus-visible { outline: 3px solid #985119; outline-offset: 3px }
+  #match { font-variant-numeric: tabular-nums; font-weight: 650 }
+  footer { border-top: 1px solid var(--rule); padding-top: .75rem; font-size: .9rem }
+  footer p { max-width: 80ch }
+  a { color: var(--accent); text-underline-offset: 3px }
+  @media (max-width: 720px) {
+    main { grid-template-columns: minmax(0,1fr); gap: 1.2rem; padding-top: 1rem }
+    .controls { margin-top: 1rem }
+  }
+  .settings { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.1rem; margin-top:.9rem }
+  select { padding:.35rem; font:inherit; color:var(--ink); background:white; border:1px solid #86998b; border-radius:3px }
+  label { font-weight:600 }
+  .settings button { min-height:38px }
+  .panel-head { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem }
+  .panel-head label { font-size:.85rem; font-weight:500 }
+  #host { overflow:auto; max-height:min(72vh,40rem) }
+  canvas { width:100%; display:block }
+  #goal, #result { display:grid; grid-template-columns:repeat(var(--side),minmax(0,1fr)); gap:2px }
+  .cell { display:grid; place-items:center; min-width:0; min-height:0; aspect-ratio:1; padding:0; border:0; border-radius:2px; background:#e9efea; color:#405349; font:500 clamp(.95rem,2.1vw,1.9rem)/1 system-ui,sans-serif }
+  .cell:first-child { background:#e9efea; color:#405349 }
+  .cell.required { background:#a5ded1; color:#103f3c; font-weight:700 }
+  .cell.active { background:#ffe3a0; outline:2px solid #935415; outline-offset:-2px }
+  .cell:focus-visible { outline:3px solid #935415; outline-offset:-3px }
+  button:disabled { opacity:.5; cursor:default }
+  @media(max-width:430px) { .compare:has([data-large]) { grid-template-columns:1fr } }
+</style></head>
+<body><div class="page">
+<header>
+  <h1>Finding sign patterns in a Hadamard matrix</h1>
+  <p>Choose the signs in a square pattern. The highlighted rows and columns show where it occurs in the Sylvester matrix.</p>
+  <div class="settings">
+    <label>Matrix order <select id="order"><option>8</option><option>16</option><option>32</option><option>64</option></select></label>
+    <label>Pattern side <select id="side"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+    <button id="reset">Restore order-8 example</button>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="panel-head"><h2 id="host-title">Sylvester matrix</h2><label><input type="checkbox" id="zoom"> Enlarge cells</label></div>
+    <div id="host" class="mat" tabindex="0" aria-label="Matrix viewport"><canvas id="canvas" role="img" aria-label="Sylvester matrix"></canvas></div>
+    <p id="explain" class="caption"></p>
+  </section>
+  <div>
+    <div class="compare">
+      <section><h2>Requested pattern</h2><div class="mat" id="goal"></div><p class="caption">Click a cell to cycle through +, − and blank. A dot allows either sign.</p></section>
+      <section><h2>Selected cells</h2><div class="mat" id="result"></div><p class="caption" id="legend"></p></section>
+    </div>
+    <div class="controls">
+      <p id="match" aria-live="polite"></p>
+      <div class="buttons" role="group" aria-label="Inspect the match">
+        <button id="trace">Trace one sign</button><button id="all">Show all</button><button id="other">Next match</button>
+      </div>
+      <p id="readout" aria-live="polite"></p>
+    </div>
+  </div>
+</main>
+<footer><p>The original example has 31 matches with both index lists in increasing order, or 1,680 when reordering is allowed. For edited examples the search allows reordering.</p>
+<p><a href="https://doi.org/10.5281/zenodo.24802862">Paper and archived demo</a></p></footer>
+</div>
+<script>
+const example = [[-1,0,1],[1,-1,0],[0,-1,1]];
+function sign(r,c) {
+  let value = 1;
+  for (let bits = r & c; bits; bits &= bits - 1) value = -value;
+  return value;
+}
+function originalMatches() {
   const triples = [];
-  for(let i=0;i<8;i++) for(let j=i+1;j<8;j++) for(let k=j+1;k<8;k++) triples.push([i,j,k]);
-  const witnesses=[];
-  for(const rows of triples) for(const cols of triples) {
-    if(wanted.every((line,i)=>line.every((v,j)=>!v||v===host[rows[i]][cols[j]]))) witnesses.push({rows,cols});
+  for (let i=0;i<8;i++) for (let j=i+1;j<8;j++) for (let k=j+1;k<8;k++) triples.push([i,j,k]);
+  const matches = [];
+  for (const rows of triples) for (const cols of triples) {
+    if (example.every((line,i)=>line.every((v,j)=>!v || v===sign(rows[i],cols[j])))) matches.push({rows,cols});
   }
-  const defaultIdx=witnesses.findIndex(w=>w.rows.join()==='1,4,6' && w.cols.join()==='1,4,6');
-  if(defaultIdx<0) throw Error('Missing example');
-  const start=witnesses.splice(defaultIdx,1)[0]; witnesses.unshift(start);
-  const cells=wanted.flatMap((row,i)=>row.flatMap((v,j)=>v?[[i,j]]:[]));
-  function panel(which,w,trace){
-    const isHost=which==='host', isGoal=which==='goal', size=isHost?8:3;
-    const side=isHost?29:43, left=isHost?33:30, top=28;
-    const width=left+size*side+8,height=top+size*side+8;
-    const m = isHost?host:isGoal?wanted:w.rows.map(r=>w.cols.map(c=>host[r][c]));
-    const rowLabels=isGoal?['A','B','C']:(isHost?host.map((_,k)=>k+1):w.rows.map(r=>r+1));
-    const colLabels=isGoal?['a','b','c']:(isHost?host.map((_,k)=>k+1):w.cols.map(c=>c+1));
-    let b='<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 '+width+' '+height+'" width="'+width+'" height="'+height+'"><title>'+({goal:'Requested sign pattern. Dots allow either sign.',host:'Full order-eight Sylvester matrix. Selected coordinates are shaded.',result:'Extracted matrix. Six required signs match.'}[which])+'</title>';
-    function label(x,y,t,color,px,bold=false){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+px+'" font-weight="'+(bold?700:400)+'" fill="'+color+'">'+t+'</text>';}
-    for(let k=0;k<size;k++){
-      b+=label(left+side*(k+.5),19,colLabels[k],!isHost||w.cols.includes(k)?'#175d5b':'#637474',15,true);
-      b+=label(14,top+side*(k+.5)+5,rowLabels[k],!isHost||w.rows.includes(k)?'#175d5b':'#637474',15,true);
+  const first = matches.findIndex(({rows,cols})=>rows.join()==='1,4,6' && cols.join()==='1,4,6');
+  matches.unshift(matches.splice(first,1)[0]);
+  return matches;
+}
+// Row indices are binary vectors. A basis change on rows, paired with its
+// inverse transpose on columns, preserves every sign. A new independent row
+// may therefore be fixed to the next basis vector. Dependent rows are enumerated.
+function findMatch(n,pattern) {
+  const size = pattern.length, rows = [];
+  function matchColumns() {
+    const candidates = pattern.map((_,j)=>Array.from({length:n},(_,c)=>c).filter(c=>
+      rows.every((r,i)=>!pattern[i][j] || sign(r,c)===pattern[i][j])));
+    const owner = new Array(n).fill(-1);
+    function place(j,seen) {
+      for (const c of candidates[j]) {
+        if (seen.has(c)) continue;
+        seen.add(c);
+        if (owner[c]<0 || place(owner[c],seen)) { owner[c]=j; return true; }
+      }
+      return false;
     }
-    for(let i=0;i<size;i++)for(let j=0;j<size;j++){
-      const r=isHost?w.rows.indexOf(i):i,c=isHost?w.cols.indexOf(j):j;
-      const selected=r>=0&&c>=0, required=selected&&wanted[r][c]!==0;
-      const active=trace>=0 && selected && cells[trace][0]===r && cells[trace][1]===c;
-      const shade=active?'#ffe3a0':required?'#a5ded1':selected?'#e2eee9':(isHost&&(r>=0||c>=0))?'#eef4f1':'#fafbfa';
-      const x=left+j*side,y=top+i*side;
-      b+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(side-2)+'" height="'+(side-2)+'" rx="3" fill="'+shade+'"'+(active?' stroke="#935415" stroke-width="2.5"':'')+'/>';
-      const v=m[i][j]; b+=label(x+side/2,y+side/2+(isHost?6:8),v===1?'+':v===-1?'−':'·',required?'#103f3c':'#435450',isHost?19:27,required);
-    }
-    return b+'</svg>';
+    for (let j=0;j<size;j++) if (!place(j,new Set())) return null;
+    const cols = new Array(size);
+    owner.forEach((j,c)=>{if(j>=0) cols[j]=c;});
+    return {rows:rows.slice(),cols};
   }
-  return {wanted,host,witnesses,cells,panel};
-};(function(){
-  const {panel,witnesses,cells,wanted}=matrices();
-  let index=0, trace=-1;
-  const el=id=>document.getElementById(id);
-  function render(){
-    const w=witnesses[index];
-    ['goal','host','result'].forEach(kind=>{el(kind).innerHTML=panel(kind,w,trace);});
-    const list=a=>a.map(x=>x+1).join(', ');
-    el('explain').textContent='Keep rows '+list(w.rows)+' and columns '+list(w.cols)+'. Read their intersections in order.';
-    if(trace<0) el('readout').textContent='All six required signs agree. The three free cells take the values supplied by the host.';
-    else {
-      const [r,c]=cells[trace];
-      el('readout').textContent='Sign '+(trace+1)+' of 6. Pattern '+('ABC'[r])+('abc'[c])+' requires '+(wanted[r][c]>0?'+1':'−1')+'. Host row '+(w.rows[r]+1)+', column '+(w.cols[c]+1)+' supplies it.';
+  function visit(span) {
+    if (rows.length===size) return matchColumns();
+    for (let r=0;r<=span && r<n;r++) {
+      if (rows.includes(r)) continue;
+      rows.push(r);
+      const found = visit(r===span ? 2*span : span);
+      rows.pop();
+      if (found) return found;
+    }
+    return null;
+  }
+  return visit(1);
+}
+const el = id=>document.getElementById(id);
+const preset = originalMatches();
+let n=8, pattern=example.map(row=>row.slice()), matches=[], index=0, trace=-1;
+const glyph=v=>v>0?'+':v<0?'−':'·';
+const listed=indices=>indices.map(x=>x+1).join(', ');
+function solve() {
+  matches = n===8 && JSON.stringify(pattern)===JSON.stringify(example) ? preset : [findMatch(n,pattern)].filter(Boolean);
+  index=0; trace=-1; render();
+}
+function drawHost(w,active) {
+  const canvas=el('canvas'), unit=n<=16?40:24, margin=unit, width=(n+1)*unit;
+  canvas.style.minWidth=el('zoom').checked ? width+'px' : '';
+  const pixels=Math.max(width,Math.ceil(canvas.getBoundingClientRect().width*(window.devicePixelRatio||1)));
+  canvas.width=canvas.height=pixels;
+  const ctx=canvas.getContext('2d'); ctx.scale(pixels/width,pixels/width);
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  const labeled=n<=16 || el('zoom').checked;
+  function label(text,x,y) {ctx.fillStyle='#41594b'; ctx.font='600 '+Math.round(.48*unit)+'px system-ui'; ctx.fillText(text,x,y);}
+  for (let k=0;k<n;k++) {
+    const center=margin+(k+.5)*unit;
+    if (labeled || w?.cols.includes(k)) label(k+1,center,unit/2);
+    if (labeled || w?.rows.includes(k)) label(k+1,unit/2,center);
+  }
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) {
+    const i=w?w.rows.indexOf(r):-1,j=w?w.cols.indexOf(c):-1;
+    const picked=i>=0 && j>=0, required=picked && pattern[i][j]!==0;
+    const traced=picked && active && i===active[0] && j===active[1];
+    const x=margin+c*unit,y=margin+r*unit;
+    ctx.fillStyle=traced?'#ffe3a0':required?'#80cdbb':picked?'#c9dbce':i>=0||j>=0?'#e0ece4':'#f7f8f5';
+    ctx.fillRect(x+1,y+1,unit-2,unit-2);
+    if(traced){ctx.strokeStyle='#935415';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,unit-2,unit-2);}
+    ctx.fillStyle=required?'#103f3c':'#42534a';ctx.font=(required?'700 ':'400 ')+Math.round(.65*unit)+'px system-ui';
+    ctx.fillText(glyph(sign(r,c)),x+unit/2,y+unit/2);
+  }
+}
+function render() {
+  const s=pattern.length,w=matches[index], cells=[];
+  pattern.forEach((row,i)=>row.forEach((v,j)=>{if(v)cells.push([i,j]);}));
+  const active=cells[trace];
+  el('host-title').textContent=n+' × '+n+' Sylvester matrix';
+  el('canvas').setAttribute('aria-label',el('host-title').textContent+(w?', selected rows '+listed(w.rows)+' and columns '+listed(w.cols):''));
+  drawHost(w,active);
+  for(const key of ['goal','result']) {
+    const grid=el(key);grid.replaceChildren();grid.style.setProperty('--side',s);grid.toggleAttribute('data-large',s>=5);
+    for(let i=0;i<s;i++) for(let j=0;j<s;j++){
+      const editable=key==='goal', specified=pattern[i][j];
+      const value=editable?specified:w?sign(w.rows[i],w.cols[j]):null;
+      const cell=document.createElement(editable?'button':'span');
+      cell.className='cell'+(specified && (editable||w)?' required':'')+(active && i===active[0] && j===active[1]?' active':'');
+      cell.textContent=value===null?'—':glyph(value);
+      if(editable) {
+        cell.setAttribute('aria-label','Pattern row '+(i+1)+', column '+(j+1)+', '+(specified?glyph(specified)+'1':'blank'));
+        cell.onclick=()=>{pattern[i][j]=specified===0?1:specified===1?-1:0;solve();grid.children[i*s+j].focus({preventScroll:true});};
+      }
+      grid.append(cell);
     }
   }
-  el('trace').onclick=()=>{trace=(trace+1)%6;render();};
-  el('other').onclick=()=>{index=(index+1)%witnesses.length;trace=-1;render();};
-  el('all').onclick=()=>{trace=-1;render();};
-})();</script></body></html>
+  el('other').hidden=matches!==preset;
+  el('trace').disabled=!w || !cells.length; el('all').disabled=trace<0;
+  el('match').textContent=matches===preset?'Match '+(index+1)+' of 31':w?'Match found':'No match in this matrix';
+  el('legend').textContent=w?'Green cells match the prescribed signs.':'Dashes mark the missing selection.';
+  el('explain').textContent=w?'Rows '+listed(w.rows)+' and columns '+listed(w.cols)+', in pattern order.':'No choice of distinct rows and columns realizes this pattern.';
+  el('readout').textContent=!w?'Try a larger matrix or clear a sign.':active?
+    'Sign '+(trace+1)+' of '+cells.length+' occurs in row '+(w.rows[active[0]]+1)+', column '+(w.cols[active[1]]+1)+'.':
+    cells.length?cells.length+' prescribed '+(cells.length===1?'sign matches.':'signs match.'):'Every cell allows either sign.';
+  el('trace').onclick=()=>{trace=(trace+1)%cells.length;render();};
+}
+el('order').onchange=()=>{n=Number(el('order').value);solve();};
+el('side').onchange=()=>{
+  const s=Number(el('side').value);
+  pattern=Array.from({length:s},(_,i)=>Array.from({length:s},(_,j)=>pattern[i]?.[j]??0));
+  solve();
+};
+el('zoom').onchange=render;
+el('other').onclick=()=>{index=(index+1)%matches.length;trace=-1;render();};
+el('all').onclick=()=>{trace=-1;render();};
+el('reset').onclick=()=>{
+  n=8;pattern=example.map(row=>row.slice());el('order').value='8';el('side').value='3';el('zoom').checked=false;solve();
+};
+solve();
+</script>
+</body></html>
