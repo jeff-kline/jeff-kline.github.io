@@ -294,7 +294,7 @@
                 <p class="kicker">How I publish</p>
                 <h1>A Public Standard for This&nbsp;Work</h1>
                 <p class="dek">How I check, publish, and correct AI-assisted research.</p>
-                <p class="document-meta">Published <time datetime="2026-08-01">August 1, 2026</time> · Version 1.1</p>
+                <p class="document-meta">Published <time datetime="2026-08-01">August 1, 2026</time> · Version 1.2</p>
             </header>
 
             <div class="article-body">
@@ -380,7 +380,7 @@
 
                     <h3>Formal verification</h3>
                     <ul class="checklist">
-                        <li>When a release includes a Lean formalization, its README has a table with one row for each numbered result and three columns: the result, whether the paper proves it, and whether Lean does. Each Lean cell reads yes, &ldquo;yes, except&nbsp;&hellip;&rdquo; naming the part left out, &ldquo;yes, assuming&nbsp;&hellip;&rdquo; naming the extra hypothesis, &ldquo;partial:&nbsp;&hellip;&rdquo; when Lean proves named steps of the proof, including a numbered result the proof relies on that Lean checks, but not the statement, or no. A list below the table says what Lean checks for each result marked partial.</li>
+                        <li>When a release includes a Lean formalization, its README has a table with one row for each numbered result and three columns: the result, whether the paper proves it, and whether Lean does. Each Lean cell reads yes, &ldquo;yes, except&nbsp;&hellip;&rdquo; naming the part left out, &ldquo;yes, assuming&nbsp;&hellip;&rdquo; naming the extra hypothesis, &ldquo;partial:&nbsp;&hellip;&rdquo; when Lean proves named steps of the proof, including a numbered result the proof relies on that Lean checks, but not the statement, or no. A step that Lean checks only in a narrower case than the proof needs does not count. A list below the table says what Lean checks for each result marked partial.</li>
                         <li>A result counts as formalized only if a Lean statement says what the paper says, or something more general that gives it at once, and the repository&rsquo;s automated build compiles that statement without <code>sorry</code> and with only Lean&rsquo;s standard axioms. Code copied from another project counts only if that build compiles it.</li>
                         <li>Results the paper cites without proof get a row too, with &ldquo;no&rdquo; under the paper and the source named.</li>
                         <li>A short paragraph under the table says what Lean checks and why it stops there, for example that formalizing the rest was outside the budget for the release.</li>
@@ -438,7 +438,7 @@
                     <p>Admission does not certify that a result is correct, novel, important, or suitable for publication elsewhere. It does not replace independent expert review. It promises something narrower: that the principal claim is stated honestly, its support is exposed, its relationship to prior work is addressed, material qualifications are not concealed, and the artifact is made as easy as practical to inspect, reproduce, cite, and correct.</p>
                 </section>
 
-                <p class="revision-note"><strong>Revision status:</strong> Version 1.1, December 2026. Version 1.1 adds the checklist for formal verification. This document governs which research results are linked from the main collection. Each later revision will preserve the purpose of the standard while recording material changes.</p>
+                <p class="revision-note"><strong>Revision status:</strong> Version 1.2, December 2026. Version 1.1 added the checklist for formal verification; version 1.2 adds that a step Lean checks only in a narrower case does not count toward a partial entry. This document governs which research results are linked from the main collection. Each later revision will preserve the purpose of the standard while recording material changes.</p>
             </div>
         </article>
     </main>
